@@ -1108,15 +1108,15 @@ function L3(){if(forceL)return forceL;var l=lg();return l==='zh'?'en':l}
 /* ---------- textes ---------- */
 var UI={fr:{sub:'Génie de la lampe · en ligne',ph:'Demande ce que tu veux…',hello:"Choubik lobbik, eddenya bin idik ! Je suis Farhoum, le génie d'Alami. Je t'explique tout l'appli et je fais les choses pour toi : prières, météo, restaurants, publier, écrire à un ami, inviter, changer la langue… Demande ce que tu veux !",
     chips:['❓ C\'est quoi Alami ?','🕌 Prière','🌦️ Météo','🍽️ J\'ai faim','➕ Inviter un ami','✍️ Publier','🌐 Changer la langue','📖 Coran','📻 Radio','😄 Une blague'],
-    dunno:"Ma fhemtekch… je n'ai pas compris 😅 Essaie « météo », « prière », « pizza », « Coran », « radio »… ou dis « aide ».",
+    dunno:"Je n'ai pas compris 😅 Essaie « météo », « prière », « pizza », « Coran », « radio »… ou dis « aide ».",
     think:'Farhoum réfléchit…',aiErr:"Ma lampe a un souci de connexion… réessaie dans un instant."},
-  ar:{sub:'جنّي المصباح · متصل',ph:'اطلب اللي تحب…',hello:'شبيك لبيك، الدنيا بين يديك! أنا فرحوم، جنّي عالمي. نفسّرلك التطبيق الكل ونعمل الحاجات في بلاصتك: الصلاة، الطقس، المطاعم، ننشر، نكتب لصاحبك، نعرض صاحب، نبدّل اللغة… اطلب اللي تحب!',
-    chips:['❓ شنوّة عالمي؟','🕌 الصلاة','🌦️ الطقس','🍽️ جيعان','➕ اعرض صاحب','✍️ انشر','🌐 بدّل اللغة','📖 القرآن','📻 الراديو','😄 نكتة'],
-    dunno:'ما فهمتكش… 😅 جرّب «الطقس»، «الصلاة»، «بيتزا»، «القرآن»، «الراديو»… ولا قول «عاوني».',
-    think:'فرحوم يخمّم…',aiErr:'مصباحي فيه مشكل في الاتصال… عاود بعد شوية.'},
+  ar:{sub:'جنّي المصباح · متصل',ph:'اطلب ما تشاء…',hello:'شبّيك لبّيك، الدنيا بين يديك! أنا فرحوم، جنّي عالمي. أشرح لك التطبيق كله وأنجز الأمور نيابةً عنك: الصلاة، الطقس، المطاعم، النشر، مراسلة صديق، دعوة الأصدقاء، تغيير اللغة… اطلب ما تشاء!',
+    chips:['❓ ما هو عالمي؟','🕌 الصلاة','🌦️ الطقس','🍽️ أنا جائع','➕ ادعُ صديقًا','✍️ انشر','🌐 غيّر اللغة','📖 القرآن','📻 الراديو','😄 نكتة'],
+    dunno:'لم أفهم ما تقصد… 😅 جرّب «الطقس»، «الصلاة»، «بيتزا»، «القرآن»، «الراديو»… أو قل «مساعدة».',
+    think:'فرحوم يفكّر…',aiErr:'في مصباحي مشكلة في الاتصال… أعد المحاولة بعد قليل.'},
   en:{sub:'Genie of the lamp · online',ph:'Ask for anything…',hello:"Choubik lobbik, the world is in your hands! I'm Farhoum, Alami's genie. I explain the whole app and do things for you: prayers, weather, restaurants, posting, writing to a friend, inviting, changing language… Ask for anything!",
     chips:['❓ What is Alami?','🕌 Prayer','🌦️ Weather','🍽️ I\'m hungry','➕ Invite a friend','✍️ Post','🌐 Change language','📖 Quran','📻 Radio','😄 A joke'],
-    dunno:"Ma fhemtekch… I didn't understand 😅 Try \"weather\", \"prayer\", \"pizza\", \"Quran\", \"radio\"… or say \"help\".",
+    dunno:"I didn't understand 😅 Try \"weather\", \"prayer\", \"pizza\", \"Quran\", \"radio\"… or say \"help\".",
     think:'Farhoum is thinking…',aiErr:'My lamp has a connection problem… try again in a moment.'}};
 function U(){return UI[L3()]}
 
@@ -1156,36 +1156,37 @@ function chips(list){var c=$('fcChips');c.innerHTML='';(list||U().chips).forEach
   b.onclick=function(){send(t.replace(/^\S+\s/,''))};c.appendChild(b)})}
 
 /* ---------- compréhension ---------- */
-function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u064B-\u0652\u0640]/g,'')
+function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u064B-\u065F\u0670\u0640]/g,'')
   .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
 function rx(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
-function has(t,words){for(var i=0;i<words.length;i++){var w=words[i];if(new RegExp('(^|\\s)'+rx(w)+(w.length<=3?'($|\\s)':'')).test(t))return true}return false}
+function has(t,words){for(var i=0;i<words.length;i++){var w=norm(words[i]),ar=/[\u0600-\u06FF]/.test(w),b=ar?w.replace(/^ال/,''):w;
+    if(new RegExp('(^|\\s)'+(ar?'[وبلف]?(?:ال)?':'')+rx(b)+(b.length<=3&&!ar?'($|\\s)':'')).test(t))return true}return false}
 var K={
- greet:['salut','bonjour','bonsoir','salam','slm','aslema','asslema','ahla','ahlan','marhba','hello','hey','coucou','سلام','عسلامه','اسلامه','اهلا','مرحبا','صباح الخير','مساء الخير','hi'],
- who:['qui es tu','t es qui','tu es qui','chkoun','chkounek','esmek','ton nom','who are you','your name','شكون','من انت','اسمك','شنوه اسمك'],
+ greet:['السلام','وداعا','salut','bonjour','bonsoir','salam','slm','aslema','asslema','ahla','ahlan','marhba','hello','hey','coucou','سلام','عسلامه','اسلامه','اهلا','مرحبا','صباح الخير','مساء الخير','hi'],
+ who:['ما اسمك','qui es tu','t es qui','tu es qui','chkoun','chkounek','esmek','ton nom','who are you','your name','شكون','من انت','اسمك','شنوه اسمك'],
  how:['ca va','cv','labes','la bes','chniya ahwelek','chnahwelek','comment vas','how are you','لاباس','كيف حالك','شنيه احوالك','شنحوالك','شنوه احوالك'],
  thanks:['merci','choukran','chokran','yaatik saha','ya3tik','thank','شكرا','يعطيك الصحه','بارك الله'],
- bye:['au revoir','bye','beslema','bslama','a plus','بالسلامه','مع السلامه','باي'],
- help:['aide','help','tu sais faire','tu peux faire','chnowa tnajem','chnajem','عاوني','ساعدني','شنوه تنجم','مساعده','شنجم نعمل'],
- time:['quelle heure','l heure','heure est','waqtech','9addech el wa9t','what time','time is it','الساعه','قداش الوقت','وقتاش','الوقت'],
- date:['quel jour','la date','date','aujourd hui on est','today','what day','التاريخ','اليوم شنوه','اشنوه اليوم'],
+ bye:['وداعا','au revoir','bye','beslema','bslama','a plus','بالسلامه','مع السلامه','باي'],
+ help:['ماذا تستطيع','ماذا يمكنك','ماذا تفعل','aide','help','tu sais faire','tu peux faire','chnowa tnajem','chnajem','عاوني','ساعدني','شنوه تنجم','مساعده','شنجم نعمل'],
+ time:['كم الساعه','ما الوقت','quelle heure','l heure','heure est','waqtech','9addech el wa9t','what time','time is it','الساعه','قداش الوقت','وقتاش','الوقت'],
+ date:['ما اليوم','اي يوم','quel jour','la date','date','aujourd hui on est','today','what day','التاريخ','اليوم شنوه','اشنوه اليوم'],
  prayer:['priere','prieres','salat','salet','adhan','athan','azan','fajr','sobh','dhuhr','dohr','dhohr','asr','maghrib','maghreb','isha','icha','prayer','صلاه','الصلاه','اذان','الاذان','فجر','الفجر','صبح','الصبح','ظهر','الظهر','العصر','عصر','مغرب','المغرب','عشاء','العشاء','العشا'],
- weather:['meteo','temps fait','quel temps','pluie','pleuvoir','pleut','soleil','chaud','froid','neige','vent','weather','rain','طقس','الطقس','الجو','مطر','شتاء','شتا','سخانه','برد','ريح','sk5ana','skhana','chta'],
- food:['faim','manger','restaurant','resto','fast food','menu','dejeuner','diner','jiaan','ji3an','nheb nakel','n7eb nekel','hungry','eat','food','جيعان','جوعان','ناكل','مطعم','مطاعم','ماكله','غداء','food'],
+ weather:['حار','بارد','امطار','حراره','meteo','temps fait','quel temps','pluie','pleuvoir','pleut','soleil','chaud','froid','neige','vent','weather','rain','طقس','الطقس','الجو','مطر','شتاء','شتا','سخانه','برد','ريح','sk5ana','skhana','chta'],
+ food:['جائع','اريد ان اكل','اكل','طعام','وجبه','faim','manger','restaurant','resto','fast food','menu','dejeuner','diner','jiaan','ji3an','nheb nakel','n7eb nekel','hungry','eat','food','جيعان','جوعان','ناكل','مطعم','مطاعم','ماكله','غداء','food'],
  coran:['coran','quran','koran','sourate','surah','قران','القران','سوره','مصحف'],
- radio:['radio','fm','اذاعه','راديو'],
+ radio:['راديو','radio','fm','اذاعه','راديو'],
  music:['musique','chanson','music','song','موسيقى','اغاني','اغنيه','غناء'],
- tv:['tele','television','tv','تلفزه','تلفزيون'],
+ tv:['تلفاز','tele','television','tv','تلفزه','تلفزيون'],
  news:['actualite','actualites','infos','news','nouvelles','journal','اخبار','الاخبار'],
  sport:['sport','foot','football','match','رياضه','كوره','ماتش'],
- tale:['conte','histoire pour','raconte','story','حكايه','خرافه','قصه'],
+ tale:['قصه','احك لي','conte','histoire pour','raconte','story','حكايه','خرافه','قصه'],
  serv:['services proches','autour de moi','pres de moi','near me','قريب مني','الخدمات'],
- pharma:['pharmacie','medicament','pharmacy','صيدليه','دواء','دوا'],
- fuel:['station','essence','carburant','gasoil','fuel','gas station','بنزين','محطه','مازوط'],
+ pharma:['صيدليه','pharmacie','medicament','pharmacy','صيدليه','دواء','دوا'],
+ fuel:['وقود','station','essence','carburant','gasoil','fuel','gas station','بنزين','محطه','مازوط'],
  hair:['coiffeur','coiffure','salon','barbier','hairdresser','حلاق','حجامه','كوافير'],
  train:['train','metro','gare','قطار','ترين','مترو','محطه القطار'],
- msg:['messagerie','message','mes amis','ami','chat avec','رسائل','مسنجر','اصحابي','صاحبي'],
- joke:['blague','drole','fais moi rire','nokta','joke','funny','نكته','ضحكني','نكت'],
+ msg:['رسائل','اصدقائي','مراسله','messagerie','message','mes amis','ami','chat avec','رسائل','مسنجر','اصحابي','صاحبي'],
+ joke:['نكت','اضحكني','blague','drole','fais moi rire','nokta','joke','funny','نكته','ضحكني','نكت'],
  adage:['adage','proverbe','conseil','citation','proverb','advice','حكمه','مثل','نصيحه'],
  love:['je t aime','nhebek','n7ebek','i love you','نحبك','نموت عليك'],
  search:['cherche','recherche','trouve moi','search','find','ابحث','لوج','فركس']};
@@ -1203,14 +1204,14 @@ function weatherDays(){return[].slice.call(document.querySelectorAll('#wx7 .wx7d
 function findDish(t){for(var i=0;i<DISHES.length;i++)if(has(t,[DISHES[i]]))return DISHES[i];return''}
 function searchFood(q){openCat('faim');var n=0;(function w(){var i=$('fm-q'),f=$('fm-form');if(i&&f){i.value=q;try{f.requestSubmit()}catch(e){f.dispatchEvent(new Event('submit',{cancelable:true}))}return}if(++n<30)setTimeout(w,200)})()}
 var JOKES={fr:["Un génie dit à un homme : « Fais un vœu. » L'homme : « Je veux que ma femme ait toujours raison. » Le génie : « Ça, c'est déjà fait ! » 😄","Pourquoi les génies n'utilisent jamais d'ascenseur ? Parce qu'ils préfèrent sortir par le goulot ! 🧞","J'ai demandé au Wi-Fi de mon voisin de m'aimer… il m'a dit : « mot de passe incorrect ». 😅","Mon médecin m'a dit de faire du sport. Alors j'ai regardé le match, debout ! ⚽"],
-  ar:["واحد قال للجنّي: نحب نولّي ذكي. الجنّي قلّو: باهي، ومن تو تولّي تسكّر التلفزة وقت الماتش وحدك! 😄","علاش الجنّي ما يركبش الأسانسور؟ خاطرو يحب يخرج من الفمّ متاع المصباح! 🧞","طلبت من الويفي متاع جاري يحبني… قالي: كلمة السر غالطة 😅","الطبيب قالي اعمل رياضة… قعدت نتفرج في الماتش واقف! ⚽"],
+  ar:["قال رجل للجنّي: أريد أن أصبح ذكيًا. فقال الجنّي: حسنًا، من الآن ستطفئ التلفاز وحدك وقت المباراة! 😄","لماذا لا يركب الجنّي المصعد؟ لأنه يفضّل الخروج من فوهة المصباح! 🧞","طلبتُ من شبكة الواي فاي عند جاري أن تحبّني… فقالت: كلمة السر خاطئة 😅","قال لي الطبيب: مارس الرياضة… فشاهدتُ المباراة واقفًا! ⚽"],
   en:["A man tells the genie: \"I wish my wife were always right.\" The genie: \"Already done!\" 😄","Why don't genies take the lift? They prefer to come out through the spout! 🧞","I asked my neighbour's Wi-Fi to love me… it said: \"wrong password\". 😅","My doctor told me to exercise, so I watched the match standing up! ⚽"]};
 var ji=Math.floor(Math.random()*4);
 function apps(n){var A={pharma:['Saydaliati','https://saydaliati.kieda.online/'],fuel:['Mahattati','https://mahattati.kieda.online/'],hair:['Salouni','https://hallaqui.kieda.online/'],train:['Quitari','https://quitari.kieda.online/']};return A[n]}
 
 var pend=null;
 /* ---------- Farhoum guide d'Alami + actions faites à ta place ---------- */
-var HOW=['comment','comme ca marche','ca marche','c est quoi','cest quoi','qu est ce','explique','a quoi sert','sert a','je fais comment','on fait comment','je peux','possible de','ou est','ou se trouve','ou trouver','kifech','kifeh','chnowa','chnoua','how','what is','where','كيفاش','كيف','شنوه','شنيه','وين','علاش','فسرلي','اشرحلي','نجم','نجّم','ما هو','ما هي'];
+var HOW=['comment','ماذا','اين','لماذا','هل يمكن','اشرح','ما معنى','comme ca marche','ca marche','c est quoi','cest quoi','qu est ce','explique','a quoi sert','sert a','je fais comment','on fait comment','je peux','possible de','ou est','ou se trouve','ou trouver','kifech','kifeh','chnowa','chnoua','how','what is','where','كيفاش','كيف','شنوه','شنيه','وين','علاش','فسرلي','اشرحلي','نجم','نجّم','ما هو','ما هي'];
 function member(){var c=$('comp');return !!(c&&!c.hidden)}
 function vis(id){var e=$(id);return !!(e&&!e.hidden&&e.offsetParent!==null)}
 function friends(){return[].slice.call(document.querySelectorAll('#frRow .fr-names a.fr')).map(function(a){return{n:a.getAttribute('title')||a.textContent.trim(),href:a.getAttribute('href')}})}
@@ -1221,99 +1222,99 @@ function clickId(id){var e=$(id);if(e&&!e.hidden){e.click();return true}return f
 
 /* actions */
 var DO={
-  invite:function(R){if(!member())return{t:R("Pour inviter un ami, il faut d'abord rejoindre Alami : remplis ton parcours de vie.","باش تعرض صاحبك، لازم تدخل لعالمي قبل: عمّر مسارك.","To invite a friend you first need to join Alami: fill in your life journey."),link:{url:'memoire.html',label:'📖 '+R('Remplir mon parcours','عمّر مساري','Fill my journey'),self:true}};
-    clickId('frAdd');return{t:R("Voilà ton lien d'invitation ! Envoie-le à ton ami par WhatsApp ou Messenger : en l'ouvrant, il devient ton contact. 🤝","هاو رابط الدعوة متاعك! ابعثو لصاحبك في واتساب ولا مسنجر: كي يحلّو يولّي في أصحابك. 🤝","Here's your invitation link! Send it by WhatsApp or Messenger: when your friend opens it, you become contacts. 🤝")}},
-  lang:function(R){clickId('langBtn');return{t:R('Je t\'ouvre le choix de la langue : français, العربية, English, 中文. 🌐','حلّيتلك اختيار اللغة: العربية، français، English، 中文. 🌐','Opening the language picker: français, العربية, English, 中文. 🌐')}},
-  install:function(R){if(clickId('installBtn'))return{t:R('Je lance l\'installation d\'Alami sur ton écran d\'accueil. 📲','بدّيت نركّب عالمي في الشاشة الرئيسية متاعك. 📲','Installing Alami on your home screen. 📲')};
-    if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)return{t:R('Alami est déjà installé sur ton téléphone. ✅','عالمي مركّب في تليفونك من قبل. ✅','Alami is already installed. ✅')};
-    return{t:R('Sur iPhone : touche Partager dans Safari, puis « Sur l\'écran d\'accueil », puis « Ajouter ». Sur Android : menu ⋮ de Chrome, puis « Installer l\'application ».','في الآيفون: اضغط «مشاركة» في سفاري، من بعد «إضافة للشاشة الرئيسية»، من بعد «إضافة». في أندرويد: القائمة ⋮ في كروم، من بعد «تثبيت التطبيق».','On iPhone: tap Share in Safari, then "Add to Home Screen", then "Add". On Android: Chrome menu ⋮, then "Install app".')}},
-  notif:function(R){if(clickId('frBell'))return{t:R('Je demande l\'autorisation des notifications : réponds « Autoriser ». 🔔','طلبت الإذن متاع الإشعارات: اختار «سماح». 🔔','Asking for notification permission: choose "Allow". 🔔')};
-    return{t:R('Les notifications sont déjà réglées. Si tu ne reçois rien, autorise-les dans les réglages du navigateur. 🔔','الإشعارات مضبوطة. كان ما يجيك شي، سمّحلها في إعدادات المتصفح. 🔔','Notifications are already set. If nothing arrives, allow them in your browser settings. 🔔')}},
-  profile:function(R){var me=$('me');if(me&&!me.hidden){go(me.getAttribute('href'));return{t:R('J\'ouvre ton parcours de vie. 📖','نحلّك مسار حياتك. 📖','Opening your life journey. 📖')}}
-    go('memoire.html');return{t:R('Tu n\'as pas encore de profil : j\'ouvre ton parcours de vie pour t\'inscrire. 📖','مازال ما عندكش حساب: نحلّك مسارك باش تتسجّل. 📖','No profile yet: opening your life journey so you can sign up. 📖')}},
-  msgr:function(R){go('messagerie.html');return{t:R('J\'ouvre la messagerie. 💬','نحلّك الرسائل. 💬','Opening messages. 💬')}},
+  invite:function(R){if(!member())return{t:R("Pour inviter un ami, il faut d'abord rejoindre Alami : remplis ton parcours de vie.","لدعوة صديق، يجب أن تنضمّ إلى عالمي أولًا: املأ مسار حياتك.","To invite a friend you first need to join Alami: fill in your life journey."),link:{url:'memoire.html',label:'📖 '+R('Remplir mon parcours','املأ مساري','Fill my journey'),self:true}};
+    clickId('frAdd');return{t:R("Voilà ton lien d'invitation ! Envoie-le à ton ami par WhatsApp ou Messenger : en l'ouvrant, il devient ton contact. 🤝","هذا رابط الدعوة الخاص بك! أرسله إلى صديقك عبر واتساب أو ماسنجر: عندما يفتحه يصبح من أصدقائك. 🤝","Here's your invitation link! Send it by WhatsApp or Messenger: when your friend opens it, you become contacts. 🤝")}},
+  lang:function(R){clickId('langBtn');return{t:R('Je t\'ouvre le choix de la langue : français, العربية, English, 中文. 🌐','فتحتُ لك اختيار اللغة: العربية، français، English، 中文. 🌐','Opening the language picker: français, العربية, English, 中文. 🌐')}},
+  install:function(R){if(clickId('installBtn'))return{t:R('Je lance l\'installation d\'Alami sur ton écran d\'accueil. 📲','بدأتُ تثبيت عالمي على شاشتك الرئيسية. 📲','Installing Alami on your home screen. 📲')};
+    if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)return{t:R('Alami est déjà installé sur ton téléphone. ✅','عالمي مثبّت على هاتفك مسبقًا. ✅','Alami is already installed. ✅')};
+    return{t:R('Sur iPhone : touche Partager dans Safari, puis « Sur l\'écran d\'accueil », puis « Ajouter ». Sur Android : menu ⋮ de Chrome, puis « Installer l\'application ».','على الآيفون: اضغط «مشاركة» في سفاري، ثم «إضافة إلى الشاشة الرئيسية»، ثم «إضافة». على أندرويد: قائمة ⋮ في كروم، ثم «تثبيت التطبيق».','On iPhone: tap Share in Safari, then "Add to Home Screen", then "Add". On Android: Chrome menu ⋮, then "Install app".')}},
+  notif:function(R){if(clickId('frBell'))return{t:R('Je demande l\'autorisation des notifications : réponds « Autoriser ». 🔔','طلبتُ إذن الإشعارات: اختر «سماح». 🔔','Asking for notification permission: choose "Allow". 🔔')};
+    return{t:R('Les notifications sont déjà réglées. Si tu ne reçois rien, autorise-les dans les réglages du navigateur. 🔔','الإشعارات مضبوطة. إن لم يصلك شيء، اسمح بها في إعدادات المتصفح. 🔔','Notifications are already set. If nothing arrives, allow them in your browser settings. 🔔')}},
+  profile:function(R){var me=$('me');if(me&&!me.hidden){go(me.getAttribute('href'));return{t:R('J\'ouvre ton parcours de vie. 📖','أفتح لك مسار حياتك. 📖','Opening your life journey. 📖')}}
+    go('memoire.html');return{t:R('Tu n\'as pas encore de profil : j\'ouvre ton parcours de vie pour t\'inscrire. 📖','ليس لديك حساب بعد: أفتح لك مسارك لتسجّل. 📖','No profile yet: opening your life journey so you can sign up. 📖')}},
+  msgr:function(R){go('messagerie.html');return{t:R('J\'ouvre la messagerie. 💬','أفتح لك الرسائل. 💬','Opening messages. 💬')}},
   tale:function(R){openCat('contes');var n=0;(function w(){var b=document.querySelector('#contesView [data-h="play"]');if(b){b.click();return}if(++n<25)setTimeout(w,200)})();
-    return{t:R('Installe-toi bien, le conteur commence une histoire… 🎙️','ارتاح، الحكواتي بدا يحكي… 🎙️','Get comfy, the storyteller is starting… 🎙️')}},
-  top:function(R){try{scrollTo({top:0,behavior:'smooth'})}catch(e){scrollTo(0,0)}return{t:R('Hop, tout en haut ! ⬆️','هوب، الفوق الكل! ⬆️','Back to the top! ⬆️')}},
-  net:function(R){var l=($('netLvl')||{}).textContent||'',n=($('netNum')||{}).textContent||'';return{t:R('Ta connexion : '+(l||'inconnue')+(n?' ('+n+')':'')+'. 📶','الاتصال متاعك: '+(l||'ما نعرفش')+(n?' ('+n+')':'')+'. 📶','Your connection: '+(l||'unknown')+(n?' ('+n+')':'')+'. 📶')}},
-  apps:function(R){openCat('apps');return{t:R('Voici les applications de la famille Alami : Farhoum, Salati, Quitari, Saydaliati… 📱','هاذم تطبيقات عائلة عالمي: فرحوم، صلاتي، قطاري، صيدليتي… 📱','Here are the Alami family apps: Farhoum, Salati, Quitari, Saydaliati… 📱')}},
-  post:function(R){if(!member())return{t:R('Pour publier, il faut rejoindre Alami : remplis ton parcours de vie, il devient ton profil.','باش تنشر، لازم تدخل لعالمي: عمّر مسار حياتك ويولّي هو البروفيل متاعك.','To post, join Alami: fill in your life journey, it becomes your profile.'),link:{url:'memoire.html',label:'📖 '+R('Remplir mon parcours','عمّر مساري','Fill my journey'),self:true}};
-    pend={type:'post'};show('comp');return{t:R('Qu\'est-ce que tu veux publier ? Écris-le-moi, je te le montre avant de l\'envoyer. ✍️','شنوّة تحب تنشر؟ اكتبهولي ونورّيهولك قبل ما نبعثو. ✍️','What do you want to post? Write it here, I\'ll show it to you before sending. ✍️')}}
+    return{t:R('Installe-toi bien, le conteur commence une histoire… 🎙️','استرخِ، بدأ الحكواتي يروي… 🎙️','Get comfy, the storyteller is starting… 🎙️')}},
+  top:function(R){try{scrollTo({top:0,behavior:'smooth'})}catch(e){scrollTo(0,0)}return{t:R('Hop, tout en haut ! ⬆️','هيا، إلى الأعلى! ⬆️','Back to the top! ⬆️')}},
+  net:function(R){var l=($('netLvl')||{}).textContent||'',n=($('netNum')||{}).textContent||'';return{t:R('Ta connexion : '+(l||'inconnue')+(n?' ('+n+')':'')+'. 📶','اتصالك: '+(l||'غير معروف')+(n?' ('+n+')':'')+'. 📶','Your connection: '+(l||'unknown')+(n?' ('+n+')':'')+'. 📶')}},
+  apps:function(R){openCat('apps');return{t:R('Voici les applications de la famille Alami : Farhoum, Salati, Quitari, Saydaliati… 📱','هذه تطبيقات عائلة عالمي: فرحوم، صلاتي، قطاري، صيدليتي… 📱','Here are the Alami family apps: Farhoum, Salati, Quitari, Saydaliati… 📱')}},
+  post:function(R){if(!member())return{t:R('Pour publier, il faut rejoindre Alami : remplis ton parcours de vie, il devient ton profil.','للنشر، يجب أن تنضمّ إلى عالمي: املأ مسار حياتك ليصبح ملفّك الشخصي.','To post, join Alami: fill in your life journey, it becomes your profile.'),link:{url:'memoire.html',label:'📖 '+R('Remplir mon parcours','املأ مساري','Fill my journey'),self:true}};
+    pend={type:'post'};show('comp');return{t:R('Qu\'est-ce que tu veux publier ? Écris-le-moi, je te le montre avant de l\'envoyer. ✍️','ماذا تريد أن تنشر؟ اكتبه لي وسأعرضه عليك قبل إرساله. ✍️','What do you want to post? Write it here, I\'ll show it to you before sending. ✍️')}}
 };
 function prepPost(text,R){var tx=$('txt');if(!tx)return null;tx.value=text;tx.dispatchEvent(new Event('input',{bubbles:true}));show('comp');
-  return{t:R('Voici ton post :\n« '+text+' »\nJe le publie ?','هاو المنشور متاعك:\n«'+text+'»\nننشرو؟','Here is your post:\n"'+text+'"\nShall I publish it?'),
-    btns:[{label:R('✅ Publier','✅ انشر','✅ Publish'),fn:function(){var p=$('pub');if(p&&!p.disabled){p.click();return R('C\'est publié ! 🎉','تنشر! 🎉','Posted! 🎉')}return R('Je n\'ai pas pu publier, essaie avec le bouton Publier.','ما نجّمتش ننشر، جرّب بالزرّ «انشر».','I couldn\'t post, try the Publish button.')}},
-      {label:R('✖ Annuler','✖ بطّل','✖ Cancel'),fn:function(){var tx2=$('txt');if(tx2){tx2.value='';tx2.dispatchEvent(new Event('input',{bubbles:true}))}return R('D\'accord, je n\'ai rien publié.','باهي، ما نشرت شي.','OK, nothing was posted.')}}]}}
+  return{t:R('Voici ton post :\n« '+text+' »\nJe le publie ?','هذا منشورك:\n«'+text+'»\nهل أنشره؟','Here is your post:\n"'+text+'"\nShall I publish it?'),
+    btns:[{label:R('✅ Publier','✅ انشر','✅ Publish'),fn:function(){var p=$('pub');if(p&&!p.disabled){p.click();return R('C\'est publié ! 🎉','تمّ النشر! 🎉','Posted! 🎉')}return R('Je n\'ai pas pu publier, essaie avec le bouton Publier.','لم أتمكّن من النشر، جرّب زرّ «انشر».','I couldn\'t post, try the Publish button.')}},
+      {label:R('✖ Annuler','✖ إلغاء','✖ Cancel'),fn:function(){var tx2=$('txt');if(tx2){tx2.value='';tx2.dispatchEvent(new Event('input',{bubbles:true}))}return R('D\'accord, je n\'ai rien publié.','حسنًا، لم أنشر شيئًا.','OK, nothing was posted.')}}]}}
 function msgFriend(name,R){var F=friends(),f=findFriend(name);
-  if(f){go(f.href);return{t:R('J\'ouvre ta conversation avec '+f.n+'. 💬','نحلّك المحادثة مع '+f.n+'. 💬','Opening your chat with '+f.n+'. 💬')}}
-  if(!F.length)return{t:R('Tu n\'as pas encore d\'amis dans Alami. Invite-les avec le bouton + de « Mes amis », ou dis-moi « invite un ami ».','مازال ما عندكش أصحاب في عالمي. اعرضهم بالزرّ + في «أصحابي»، ولا قلّي «اعرض صاحب».','You have no friends in Alami yet. Invite them with the + button in "My friends", or tell me "invite a friend".')};
-  return{t:R('Je ne trouve pas « '+name+' » dans tes amis. Tes amis : '+F.map(function(x){return x.n}).join(', '),'ما لقيتش «'+name+'» في أصحابك. أصحابك: '+F.map(function(x){return x.n}).join('، '),'I can\'t find "'+name+'" in your friends. Your friends: '+F.map(function(x){return x.n}).join(', '))}}
+  if(f){go(f.href);return{t:R('J\'ouvre ta conversation avec '+f.n+'. 💬','أفتح لك المحادثة مع '+f.n+'. 💬','Opening your chat with '+f.n+'. 💬')}}
+  if(!F.length)return{t:R('Tu n\'as pas encore d\'amis dans Alami. Invite-les avec le bouton + de « Mes amis », ou dis-moi « invite un ami ».','ليس لديك أصدقاء في عالمي بعد. ادعُهم بالزرّ + في «أصدقائي»، أو قل لي «ادعُ صديقًا».','You have no friends in Alami yet. Invite them with the + button in "My friends", or tell me "invite a friend".')};
+  return{t:R('Je ne trouve pas « '+name+' » dans tes amis. Tes amis : '+F.map(function(x){return x.n}).join(', '),'لم أجد «'+name+'» بين أصدقائك. أصدقاؤك: '+F.map(function(x){return x.n}).join('، '),'I can\'t find "'+name+'" in your friends. Your friends: '+F.map(function(x){return x.n}).join(', '))}}
 
 /* le guide : chaque sujet = mots-clés, explication, et un bouton « fais-le pour moi » */
 var GUIDE=[
  {k:['alami','عالمي','cette application','cette appli','l appli','this app','التطبيق'],
   t:["Alami, c'est ton monde dans une seule appli : les actualités du monde entier par rubriques, les horaires de prière, la météo, le Coran, la radio, la télé, les restaurants, les services proches, et un réseau d'amis avec messagerie. Et moi, Farhoum, je t'aide partout ! 🧞",
-     'عالمي هو دنيتك الكل في تطبيق واحد: أخبار العالم حسب المواضيع، أوقات الصلاة، الطقس، القرآن، الراديو، التلفزة، المطاعم، الخدمات القريبة، وشبكة أصحاب مع رسائل. وأنا فرحوم نعاونك في كل شي! 🧞',
+     'عالمي هو عالمك كله في تطبيق واحد: أخبار العالم حسب المواضيع، أوقات الصلاة، الطقس، القرآن، الراديو، التلفاز، المطاعم، الخدمات القريبة، وشبكة أصدقاء مع الرسائل. وأنا فرحوم أساعدك في كل شيء! 🧞',
      "Alami is your world in one app: world news by topic, prayer times, weather, the Quran, radio, TV, restaurants, nearby services, and a friends network with messages. And I, Farhoum, help you everywhere! 🧞"]},
- {k:['inscri','inscription','s inscrire','rejoindre','creer un compte','compte','profil','parcours','sign up','register','account','نتسجل','تسجيل','حساب','مساري','مسار','بروفيل'],
+ {k:['inscri','inscription','s inscrire','rejoindre','creer un compte','compte','profil','parcours','sign up','register','account','نتسجل','تسجيل','حساب','مساري','مسار','بروفيل','اسجل','ملف شخصي'],
   t:["Pour rejoindre Alami, remplis ton parcours de vie : les lieux qui ont compté pour toi, sur la carte, avec tes photos. Il devient ton profil, et tu peux ensuite publier et avoir des amis.",
-     'باش تدخل لعالمي، عمّر مسار حياتك: البلايص اللي عندها قيمة عندك، على الخريطة، مع تصاورك. يولّي هو البروفيل متاعك، ومن بعد تنجم تنشر ويكونولك أصحاب.',
-     'To join Alami, fill in your life journey: the places that mattered to you, on the map, with your photos. It becomes your profile, then you can post and have friends.'],do:'profile',b:['📖 Ouvrir mon parcours','📖 حلّ مساري','📖 Open my journey']},
- {k:['publier','publication','poster','un post','mon post','partager une photo','post','نشر','ننشر','منشور','بوست'],
+     'للانضمام إلى عالمي، املأ مسار حياتك: الأماكن التي كانت لها قيمة عندك، على الخريطة، مع صورك. يصبح هذا ملفّك الشخصي، وبعدها يمكنك النشر وإضافة الأصدقاء.',
+     'To join Alami, fill in your life journey: the places that mattered to you, on the map, with your photos. It becomes your profile, then you can post and have friends.'],do:'profile',b:['📖 Ouvrir mon parcours','📖 افتح مساري','📖 Open my journey']},
+ {k:['publier','publication','poster','un post','mon post','partager une photo','post','نشر','ننشر','منشور','بوست','انشر'],
   t:["Pour publier : écris dans la case « Quoi de neuf ? » en haut du fil, ajoute une photo avec le bouton image si tu veux, puis touche « Publier » (ou Ctrl + Entrée). Il faut être inscrit. Je peux aussi le faire pour toi : dis « publie : ton texte ».",
-     'باش تنشر: اكتب في الخانة «شنوّة الجديد؟» في فوق الأخبار، زيد تصويرة بالزرّ متاع الصورة كان تحب، ومن بعد اضغط «انشر». لازم تكون مسجّل. ونجّم نعملها في بلاصتك: قول «انشر: النص متاعك».',
-     'To post: write in the "What\'s new?" box at the top of the feed, add a photo with the image button if you like, then tap "Publish" (or Ctrl + Enter). You must be signed up. I can also do it: say "post: your text".'],do:'post',b:['✍️ Écrire un post','✍️ اكتب منشور','✍️ Write a post']},
- {k:['ajouter un ami','ajouter des amis','inviter','invitation','nouvel ami','add friend','invite','نزيد صاحب','زيد صاحب','اعرض','دعوه','صاحب جديد'],
+     'للنشر: اكتب في خانة «ما الجديد؟» أعلى الأخبار، وأضف صورة بزرّ الصورة إن شئت، ثم اضغط «انشر». يجب أن تكون مسجّلًا. ويمكنني فعل ذلك نيابةً عنك: قل «انشر: نصّك».',
+     'To post: write in the "What\'s new?" box at the top of the feed, add a photo with the image button if you like, then tap "Publish" (or Ctrl + Enter). You must be signed up. I can also do it: say "post: your text".'],do:'post',b:['✍️ Écrire un post','✍️ اكتب منشورًا','✍️ Write a post']},
+ {k:['ajouter un ami','ajouter des amis','inviter','invitation','nouvel ami','add friend','invite','نزيد صاحب','زيد صاحب','اعرض','دعوه','صاحب جديد','اضافه صديق','اضيف صديق','صديق جديد','ادعو'],
   t:["Pour ajouter un ami : dans « Mes amis », touche le bouton +. Alami te donne ton lien d'invitation : envoie-le par WhatsApp, Messenger ou copie-le. Quand ton ami ouvre le lien, vous devenez contacts et vous pouvez vous écrire et vous appeler.",
-     'باش تزيد صاحب: في «أصحابي» اضغط على الزرّ +. عالمي يعطيك رابط الدعوة: ابعثو في واتساب، مسنجر ولا انسخو. كي يحلّو صاحبك، تولّيو أصحاب وتنجمو تكتبو وتعيطو لبعضكم.',
-     'To add a friend: in "My friends", tap the + button. Alami gives you your invitation link: send it by WhatsApp, Messenger or copy it. When your friend opens it, you become contacts and can write and call each other.'],do:'invite',b:['➕ Inviter un ami','➕ اعرض صاحب','➕ Invite a friend']},
- {k:['mes amis','trouver un ami','chercher un ami','retrouver un ami','souvenirs','my friends','اصحابي','نلوج على صاحب','ذكريات'],
+     'لإضافة صديق: في «أصدقائي» اضغط الزرّ +. يعطيك عالمي رابط الدعوة: أرسله عبر واتساب أو ماسنجر أو انسخه. عندما يفتحه صديقك، تصبحان صديقين ويمكنكما المراسلة والاتصال.',
+     'To add a friend: in "My friends", tap the + button. Alami gives you your invitation link: send it by WhatsApp, Messenger or copy it. When your friend opens it, you become contacts and can write and call each other.'],do:'invite',b:['➕ Inviter un ami','➕ ادعُ صديقًا','➕ Invite a friend']},
+ {k:['mes amis','trouver un ami','chercher un ami','retrouver un ami','souvenirs','my friends','اصحابي','نلوج على صاحب','ذكريات','اصدقائي','اصدقاء'],
   t:["Tes amis sont sur le disque doré de « Mes amis » : fais-le tourner, ou utilise la loupe pour chercher un nom. Touche l'ami du milieu : tu choisis entre la messagerie et ses souvenirs (son parcours, en lecture seule). Un point vert = en ligne.",
-     'أصحابك موجودين على القرص الذهبي في «أصحابي»: دوّرو، ولا استعمل البحث باش تلوّج على اسم. اضغط على الصاحب اللي في الوسط: تختار بين الرسائل وذكرياتو (مسارو، للقراءة برك). النقطة الخضراء = متصل.',
+     'أصدقاؤك على القرص الذهبي في «أصدقائي»: أدِره، أو استعمل البحث للعثور على اسم. اضغط على الصديق في الوسط لتختار بين الرسائل وذكرياته (مساره، للقراءة فقط). النقطة الخضراء تعني أنه متصل.',
      'Your friends are on the golden dial of "My friends": spin it, or use the magnifier to search a name. Tap the friend in the middle: choose messages or their memories (their journey, read-only). A green dot = online.']},
- {k:['messagerie','envoyer un message','ecrire a un ami','appeler un ami','appel','messages','chat','رسائل','مسنجر','نكتب لصاحبي','نعيط'],
+ {k:['messagerie','envoyer un message','ecrire a un ami','appeler un ami','appel','messages','chat','رسائل','مسنجر','نكتب لصاحبي','نعيط','مراسله'],
   t:["La messagerie sert à écrire et appeler tes amis : touche « Messagerie » en haut, ou un ami sur le disque. Dis-moi « écris à Sami » et je t'ouvre directement sa conversation.",
-     'الرسائل باش تكتب وتعيط لأصحابك: اضغط «الرسائل» الفوق، ولا على صاحب في القرص. قلّي «اكتب لسامي» ونحلّك المحادثة متاعو طول.',
-     'Messages let you write to and call your friends: tap "Messages" at the top, or a friend on the dial. Tell me "write to Sami" and I\'ll open the chat directly.'],do:'msgr',b:['💬 Ouvrir la messagerie','💬 حلّ الرسائل','💬 Open messages']},
+     'الرسائل للكتابة إلى أصدقائك والاتصال بهم: اضغط «الرسائل» في الأعلى، أو على صديق في القرص. قل لي «اكتب إلى سامي» وأفتح لك محادثته مباشرة.',
+     'Messages let you write to and call your friends: tap "Messages" at the top, or a friend on the dial. Tell me "write to Sami" and I\'ll open the chat directly.'],do:'msgr',b:['💬 Ouvrir la messagerie','💬 افتح الرسائل','💬 Open messages']},
  {k:['notification','notif','cloche','alerte message','notifications','اشعار','اشعارات','تنبيه'],
   t:["Pour être prévenu des messages, touche la cloche 🔔 dans « Mes amis » et choisis « Autoriser ». Si tu as refusé, autorise-les dans les réglages du navigateur.",
-     'باش يجيك تنبيه بالرسائل، اضغط على الجرس 🔔 في «أصحابي» واختار «سماح». كان رفضت، سمّحلهم في إعدادات المتصفح.',
+     'لتصلك تنبيهات الرسائل، اضغط الجرس 🔔 في «أصدقائي» واختر «سماح». إن رفضت سابقًا، اسمح بها في إعدادات المتصفح.',
      'To be notified of messages, tap the bell 🔔 in "My friends" and choose "Allow". If you refused, allow them in the browser settings.'],do:'notif',b:['🔔 Activer','🔔 فعّل','🔔 Turn on']},
- {k:['installer','installation','telecharger l appli','telecharger alami','ecran d accueil','install','download','نركب','تثبيت','نحمل التطبيق','نزل التطبيق'],
+ {k:['installer','installation','telecharger l appli','telecharger alami','ecran d accueil','install','download','نركب','تثبيت','نحمل التطبيق','نزل التطبيق','اثبت'],
   t:["Pour avoir Alami comme une vraie appli : touche « Télécharger l'appli » en bas. Sur iPhone : bouton Partager de Safari → « Sur l'écran d'accueil » → « Ajouter ».",
-     'باش يكون عندك عالمي كيف تطبيق: اضغط «حمّل التطبيق» اللوطة. في الآيفون: زرّ المشاركة في سفاري ← «إضافة للشاشة الرئيسية» ← «إضافة».',
-     'To get Alami as a real app: tap "Download the app" at the bottom. On iPhone: Safari Share button → "Add to Home Screen" → "Add".'],do:'install',b:['📲 Installer','📲 ركّب','📲 Install']},
+     'ليكون عالمي تطبيقًا حقيقيًا: اضغط «حمّل التطبيق» في الأسفل. على الآيفون: زرّ المشاركة في سفاري ← «إضافة إلى الشاشة الرئيسية» ← «إضافة».',
+     'To get Alami as a real app: tap "Download the app" at the bottom. On iPhone: Safari Share button → "Add to Home Screen" → "Add".'],do:'install',b:['📲 Installer','📲 ثبّت','📲 Install']},
  {k:['langue','changer la langue','traduire','traduction','en arabe','en francais','en anglais','en chinois','language','translate','in arabic','in english','لغه','اللغه','بالعربي','بالفرنسي','بالانقليزي','ترجمه'],
   t:["Pour changer de langue, touche le bouton de langue en haut (🌐) : français, العربية, English ou 中文. Toute l'appli change, même les sous-titres des vidéos.",
-     'باش تبدّل اللغة، اضغط على زرّ اللغة الفوق (🌐): العربية، français، English ولا 中文. التطبيق الكل يتبدّل، حتى ترجمة الفيديوات.',
-     'To change language, tap the language button at the top (🌐): français, العربية, English or 中文. The whole app changes, even video subtitles.'],do:'lang',b:['🌐 Changer la langue','🌐 بدّل اللغة','🌐 Change language']},
+     'لتغيير اللغة، اضغط زرّ اللغة في الأعلى (🌐): العربية، français، English أو 中文. يتغيّر التطبيق كله، حتى ترجمة الفيديوهات.',
+     'To change language, tap the language button at the top (🌐): français, العربية, English or 中文. The whole app changes, even video subtitles.'],do:'lang',b:['🌐 Changer la langue','🌐 غيّر اللغة','🌐 Change language']},
  {k:['rubrique','rubriques','categorie','categories','sources','filtre','fil d actualite','le fil','topics','categories','مواضيع','اقسام','الاخبار حسب'],
   t:["Les rubriques sont dans la barre en haut du fil (Actualités, Sport, Science, Coran, Radio, Restaurants…) : touche-en une pour changer. Après le trait doré : « Mes applications » et « Mes activités ». Sur ordinateur, la colonne de gauche filtre par source ou n'affiche que les posts des membres. La barre « Rechercher dans le fil » cherche un mot.",
-     'المواضيع موجودين في الشريط الفوق (أخبار، رياضة، علوم، قرآن، راديو، مطاعم…): اضغط على واحد باش تبدّل. بعد الخطّ الذهبي: «تطبيقاتي» و«نشاطاتي». في الكمبيوتر، العمود على اليسار يفرز حسب المصدر ولا يورّي كان منشورات الأعضاء. «ابحث في الأخبار» تلوّج على كلمة.',
+     'المواضيع في الشريط أعلى الأخبار (أخبار، رياضة، علوم، قرآن، راديو، مطاعم…): اضغط على أحدها للتبديل. بعد الخط الذهبي: «تطبيقاتي» و«نشاطاتي». على الحاسوب، يفرز العمود الأيسر حسب المصدر أو يعرض منشورات الأعضاء فقط. وخانة «ابحث في الأخبار» تبحث عن كلمة.',
      'Topics are in the bar at the top of the feed (News, Sport, Science, Quran, Radio, Restaurants…): tap one to switch. After the golden line: "My apps" and "My activities". On a computer, the left column filters by source or shows only members\' posts. "Search the feed" finds a word.']},
- {k:['partager','partage un article','envoyer un article','share','نشارك','مشاركه','نبعث مقال'],
+ {k:['partager','partage un article','envoyer un article','share','نشارك','مشاركه','نبعث مقال','اشارك'],
   t:["Pour partager un article ou une vidéo, touche son bouton Partager : tu peux l'envoyer par WhatsApp, Messenger, copier le lien ou passer par tes autres applis.",
-     'باش تشارك مقال ولا فيديو، اضغط على زرّ المشاركة متاعو: تنجم تبعثو في واتساب، مسنجر، تنسخ الرابط ولا تستعمل تطبيقاتك الأخرين.',
+     'لمشاركة مقال أو فيديو، اضغط زرّ المشاركة الخاص به: يمكنك إرساله عبر واتساب أو ماسنجر، أو نسخ الرابط، أو استعمال تطبيقاتك الأخرى.',
      'To share an article or video, tap its Share button: send it by WhatsApp, Messenger, copy the link or use your other apps.']},
  {k:['horaires de priere','priere marche','marche la priere','marchent les horaires','calcul priere','calculees','prayer work','mosquee','salati','qibla','مواقيت','اوقات الصلاه','جامع','القبله'],
   t:["Les horaires de prière sont en haut, calculés pour ta position (Tunis par défaut), avec le temps avant la prochaine prière et la date de l'hégire. Le bouton Salati ouvre l'appli complète : qibla, Coran, hadith du jour, mosquées.",
-     'أوقات الصلاة في الفوق، محسوبة على بلاصتك (تونس بالقدا)، مع الوقت اللي قعد للصلاة الجاية والتاريخ الهجري. زرّ صلاتي يحلّ التطبيق الكامل: القبلة، القرآن، حديث اليوم، الجوامع.',
+     'أوقات الصلاة في الأعلى، محسوبة حسب موقعك (تونس افتراضيًا)، مع الوقت المتبقّي للصلاة القادمة والتاريخ الهجري. زرّ صلاتي يفتح التطبيق الكامل: القبلة، القرآن، حديث اليوم، المساجد.',
      'Prayer times are at the top, calculated for your location (Tunis by default), with the time left before the next prayer and the Hijri date. The Salati button opens the full app: qibla, Quran, hadith of the day, mosques.']},
  {k:['meteo marche','marche la meteo','fonctionne la meteo','utiliser la meteo','detail meteo','heure par heure','7 jours','weather work','الطقس كيفاش','ساعه بساعه','يخدم الطقس'],
   t:["La météo montre 7 jours avec moi, Farhoum, habillé selon le temps 😎☂️. Touche un jour pour voir le détail heure par heure (pluie, vent, UV), retouche-le pour fermer.",
-     'الطقس يورّي 7 أيام معايا أنا فرحوم، لابس حسب الجو 😎☂️. اضغط على نهار باش تشوف التفاصيل ساعة بساعة (مطر، ريح، UV)، واضغط عليه مرة أخرى باش تسكّر.',
+     'يعرض الطقس 7 أيام معي أنا فرحوم، بلباس يناسب الجو 😎☂️. اضغط على يوم لترى التفاصيل ساعة بساعة (مطر، رياح، الأشعة فوق البنفسجية)، واضغط عليه مجددًا للإغلاق.',
      'The weather shows 7 days with me, Farhoum, dressed for the weather 😎☂️. Tap a day for the hour-by-hour detail (rain, wind, UV), tap again to close.']},
  {k:['quitari','alarme train','alarme de train','voie ferree','قطاري','منبه القطار'],
   t:["Quitari est l'alarme de train : elle prévient quand un train approche de la voie ferrée. Elle est éteinte au départ ; allume-la dans sa case si tu marches près des rails.",
-     'قطاري هو منبّه القطار: ينبّهك كي يقرب ترين من السكة. مطفي في البداية؛ شعّلو في الخانة متاعو كان تمشي قريب من السكة.',
+     'قطاري هو منبّه القطار: ينبّهك عندما يقترب قطار من السكة. يكون مطفأً في البداية؛ شغّله في خانته إن كنت تمشي قرب السكة.',
      'Quitari is the train alarm: it warns you when a train approaches the tracks. It starts off; turn it on in its box if you walk near the rails.']},
  {k:['connexion','reseau','internet','signal','debit','network','الاتصال','الانترنت','الشبكه','كونكسيون'],
   t:["Le bouton avec les barres, en haut, montre la qualité de ta connexion (Bonne, Moyenne, Faible) et sa vitesse. Si elle est faible, les vidéos peuvent ramer.",
-     'الزرّ اللي فيه العواميد الفوق يورّي جودة الاتصال متاعك (باهي، متوسط، ضعيف) والسرعة. كان ضعيف، الفيديوات تنجم تتقطّع.',
-     'The bars button at the top shows your connection quality (Good, Medium, Weak) and speed. If weak, videos may stutter.'],do:'net',b:['📶 Ma connexion','📶 الاتصال متاعي','📶 My connection']},
+     'الزرّ ذو الأعمدة في الأعلى يبيّن جودة اتصالك (جيد، متوسط، ضعيف) وسرعته. إن كان ضعيفًا، قد تتقطّع الفيديوهات.',
+     'The bars button at the top shows your connection quality (Good, Medium, Weak) and speed. If weak, videos may stutter.'],do:'net',b:['📶 Ma connexion','📶 اتصالي','📶 My connection']},
  {k:['farhoum','toi farhoum','ce chatbot','le genie','فرحوم','الجني'],
   t:["Moi, Farhoum, je suis le génie d'Alami : pose-moi une question, je t'explique l'appli, je te donne prières et météo, et je fais des choses pour toi : publier, écrire à un ami, ouvrir une rubrique, changer la langue, installer l'appli… Touche 🎤 pour me parler, 🔊 pour couper ma voix.",
-     'أنا فرحوم، جنّي عالمي: اسألني، نفسّرلك التطبيق، نعطيك الصلاة والطقس، ونعمل حاجات في بلاصتك: ننشر، نكتب لصاحبك، نحلّ موضوع، نبدّل اللغة، نركّب التطبيق… اضغط 🎤 باش تحكي معايا، و🔊 باش تسكّت صوتي.',
+     'أنا فرحوم، جنّي عالمي: اسألني فأشرح لك التطبيق، وأعطيك أوقات الصلاة والطقس، وأنجز أمورًا نيابةً عنك: النشر، مراسلة صديق، فتح موضوع، تغيير اللغة، تثبيت التطبيق… اضغط 🎤 لتحدّثني، و🔊 لإيقاف صوتي.',
      "I, Farhoum, am Alami's genie: ask me anything, I explain the app, give prayer times and weather, and do things for you: post, write to a friend, open a topic, change language, install the app… Tap 🎤 to talk to me, 🔊 to mute my voice."]}
 ];
 function guide(t,l,R,strong){var best=null,score=0;
@@ -1328,18 +1329,18 @@ function actions(raw,t,l,R){var m;
   if(pend){var p=pend;pend=null;if(p.type==='post'&&!has(t,['annule','non','laisse','stop','بطل','لا']))return prepPost(raw.trim(),R)}
   if((m=raw.match(/^\s*(?:publier|publie|poster|poste|post|partager|partage)(?![a-zà-ÿ])(?:\s+(?:un|ce|le|mon)\s+(?:post|message|texte))?\s*[:：,-]?\s*(.*)$/i))||(m=raw.match(/^\s*(?:انشر|أنشر|نشر|اكتب منشور|اعمل منشور)\s*[:：،-]?\s*(.*)$/))){
     if(!member())return DO.post(R);return m[1].trim()?prepPost(m[1].trim(),R):DO.post(R)}
-  if((m=raw.match(/(?:[ée]cri[st]?|envoie(?:\s+un)?\s+message|message|appelle|contacte|parle)\s+(?:à|a|au)\s+(.+)$/i))||(m=raw.match(/(?:اكتب|ابعث|كلّم|كلم|عيّط|عيط)\s*(?:رساله\s*)?(?:ل|لـ|الى|إلى)\s*(.+)$/)))return msgFriend(m[1].replace(/[?!.]+$/,'').trim(),R);
-  if(has(t,['invite un ami','inviter un ami','ajoute un ami','ajouter un ami maintenant','invite a friend','add a friend','اعرض صاحب','زيد صاحب','زيدلي صاحب']))return DO.invite(R);
-  if(has(t,['change la langue','changer la langue','change de langue','mets en arabe','mets en francais','mets en anglais','change language','بدل اللغه','بدللي اللغه']))return DO.lang(R);
-  if(has(t,['installe','installer alami','installe l appli','install the app','ركبلي','ركب التطبيق']))return DO.install(R);
-  if(has(t,['active les notifications','activer les notifications','turn on notifications','فعل الاشعارات']))return DO.notif(R);
-  if(has(t,['mon parcours','mon profil','mes souvenirs','my profile','my journey','مساري','البروفيل متاعي','ذكرياتي']))return DO.profile(R);
-  if(has(t,['ouvre la messagerie','ouvrir la messagerie','open messages','حل الرسائل']))return DO.msgr(R);
-  if(has(t,['raconte','raconte moi','une histoire','un conte','tell me a story','احكيلي','حكايه','خرافه']))return DO.tale(R);
-  if(has(t,['en haut','remonte','tout en haut','scroll up','back to top','الفوق','اطلع الفوق']))return DO.top(R);
-  if(has(t,['ma connexion','vitesse internet','my connection','الاتصال متاعي']))return DO.net(R);
+  if((m=raw.match(/(?:[ée]cri[st]?|envoie(?:\s+un)?\s+message|message|appelle|contacte|parle)\s+(?:à|a|au)\s+(.+)$/i))||(m=raw.match(/(?:اكتب|ابعث|أرسل|ارسل|كلّم|كلم|عيّط|عيط)\s*(?:رساله\s*|رسالة\s*)?(?:ل|لـ|الى|إلى)\s*(.+)$/))||(m=raw.match(/(?:راسل|اتصل\s*ب|اتصل\s+ب)\s*(.+)$/)))return msgFriend(m[1].replace(/[?!.]+$/,'').trim(),R);
+  if(has(t,['invite un ami','inviter un ami','ajoute un ami','ajouter un ami maintenant','invite a friend','add a friend','اعرض صاحب','زيد صاحب','زيدلي صاحب','ادع صديقا','ادعو صديقا','اضف صديقا','ادع صديق']))return DO.invite(R);
+  if(has(t,['change la langue','changer la langue','change de langue','mets en arabe','mets en francais','mets en anglais','change language','بدل اللغه','بدللي اللغه','غير اللغه','تغيير اللغه']))return DO.lang(R);
+  if(has(t,['installe','installer alami','installe l appli','install the app','ركبلي','ركب التطبيق','ثبت التطبيق','تثبيت التطبيق']))return DO.install(R);
+  if(has(t,['active les notifications','activer les notifications','turn on notifications','فعل الاشعارات','تفعيل الاشعارات']))return DO.notif(R);
+  if(has(t,['mon parcours','mon profil','mes souvenirs','my profile','my journey','مساري','البروفيل متاعي','ذكرياتي','ملفي']))return DO.profile(R);
+  if(has(t,['ouvre la messagerie','ouvrir la messagerie','open messages','حل الرسائل','افتح الرسائل']))return DO.msgr(R);
+  if(has(t,['raconte','raconte moi','une histoire','un conte','tell me a story','احكيلي','حكايه','خرافه','احك لي','قصه']))return DO.tale(R);
+  if(has(t,['en haut','remonte','tout en haut','scroll up','back to top','الفوق','اطلع الفوق','الى الاعلى']))return DO.top(R);
+  if(has(t,['ma connexion','vitesse internet','my connection','الاتصال متاعي','اتصالي']))return DO.net(R);
   if(has(t,['mes applications','autres applications','vos applications','my apps','تطبيقاتي','التطبيقات']))return DO.apps(R);
-  if(has(t,['tais toi','silence','chut','stop la voix','be quiet','اسكت','سكت']))return{t:R('D\'accord, je me tais. 🤐 (Touche 🔊 pour me rendre la voix.)','باهي، نسكت. 🤐 (اضغط 🔊 باش نرجع نحكي.)','OK, I\'ll be quiet. 🤐 (Tap 🔊 to give me my voice back.)'),after:function(){if(voiceOn)$('fcVoice').click()}};
+  if(has(t,['tais toi','silence','chut','stop la voix','be quiet','اسكت','سكت','اصمت']))return{t:R('D\'accord, je me tais. 🤐 (Touche 🔊 pour me rendre la voix.)','حسنًا، سأصمت. 🤐 (اضغط 🔊 لأعود إلى الكلام.)','OK, I\'ll be quiet. 🤐 (Tap 🔊 to give me my voice back.)'),after:function(){if(voiceOn)$('fcVoice').click()}};
   return null}
 
 function answer(raw){var t=norm(raw),l=L3(),R=function(fr,ar,en){return l==='ar'?ar:l==='en'?en:fr};
@@ -1348,47 +1349,47 @@ function answer(raw){var t=norm(raw),l=L3(),R=function(fr,ar,en){return l==='ar'
   if(has(t,HOW)){var g1=guide(t,l,R,true);if(g1)return g1}
   var ac=actions(raw,t,l,R);if(ac)return ac;
   /* « nheb / je veux / نحب » sans autre chose : il exauce */
-  if(has(t,K.love))return{t:R('Ena zeda nhebek ! 🧞💙 Un génie au service de son maître, c\'est pour la vie.','وانا زادة نحبك! 🧞💙 الجنّي في خدمة سيدو مدى الحياة.','I love you too! 🧞💙 A genie serves his master for life.')};
-  if(has(t,K.who))return{t:R('Ana Farhoum, jinni el mesbah ! Le génie de la lampe d\'Alami. Je connais les prières, la météo, les restaurants, la radio, le Coran… Choubik lobbik !','أنا فرحوم، جنّي المصباح متاع عالمي! نعرف أوقات الصلاة، الطقس، المطاعم، الراديو، القرآن… شبيك لبيك!','I\'m Farhoum, jinni el mesbah, the genie of Alami\'s lamp! I know prayer times, the weather, restaurants, radio, the Quran… Choubik lobbik!')};
-  if(has(t,K.how))return{t:R('Labes, el hamdoulillah ! Sorti de ma lampe, en pleine forme. Et toi, chniya ahwelek ?','لاباس الحمد لله! خرجت من المصباح ونشاطي كامل. وانت شنيّة أحوالك؟','Labes, el hamdoulillah! Out of my lamp and full of energy. And you?')};
-  if(has(t,K.thanks))return{t:R('Bla jmil ! Choubik lobbik, je suis là quand tu veux. 🧞','بلا جميل! شبيك لبيك، انا هنا وقت اللي تحب. 🧞','You\'re welcome! Choubik lobbik, I\'m here whenever you want. 🧞')};
-  if(has(t,K.bye))return{t:R('Beslema ! Frotte la lampe quand tu veux, je reviens. 👋','بالسلامة! احكّ المصباح وقت اللي تحب ونرجع. 👋','Beslema! Rub the lamp whenever you like, I\'ll be back. 👋'),after:function(){setTimeout(close,1500)}};
-  if(has(t,K.help))return{t:R('Je peux :\n🕌 te donner l\'heure des prières\n🌦️ la météo d\'aujourd\'hui et de la semaine\n🍽️ trouver un plat ou un restaurant (dis « pizza », « sandwich »…)\n📖 ouvrir le Coran, 📻 la radio, 📺 la télé, 🎵 la musique\n💊 pharmacie, ⛽ station, 💈 coiffeur, 🚆 train\n💬 ouvrir la messagerie, écrire à un ami (« écris à Sami »)\n✍️ publier pour toi (« publie : … »), inviter un ami, changer la langue, installer l\'appli\n❓ t\'expliquer tout Alami (« comment ajouter un ami ? »)\n😄 te raconter une blague','نجّم:\n🕌 نقلّك أوقات الصلاة\n🌦️ الطقس اليوم والجمعة الكل\n🍽️ نلقالك ماكلة ولا مطعم (قول «بيتزا»، «ساندويتش»…)\n📖 نحلّك القرآن، 📻 الراديو، 📺 التلفزة، 🎵 الموسيقى\n💊 صيدلية، ⛽ محطة بنزين، 💈 حلاق، 🚆 القطار\n💬 نحلّك الرسائل، نكتب لصاحبك («اكتب لسامي»)\n✍️ ننشر في بلاصتك («انشر: …»)، نعرض صاحب، نبدّل اللغة، نركّب التطبيق\n❓ نفسّرلك عالمي الكل («كيفاش نزيد صاحب؟»)\n😄 نحكيلك نكتة','I can:\n🕌 give you prayer times\n🌦️ today\'s and the week\'s weather\n🍽️ find a dish or restaurant (say "pizza", "sandwich"…)\n📖 open the Quran, 📻 radio, 📺 TV, 🎵 music\n💊 pharmacy, ⛽ fuel station, 💈 hairdresser, 🚆 train\n💬 open messages, write to a friend ("write to Sami")\n✍️ post for you ("post: …"), invite a friend, change language, install the app\n❓ explain all of Alami ("how do I add a friend?")\n😄 tell you a joke')};
+  if(has(t,K.love))return{t:R('Moi aussi je t\'aime ! 🧞💙 Un génie au service de son maître, c\'est pour la vie.','وأنا أيضًا أحبك! 🧞💙 الجنّي في خدمة سيّده مدى الحياة.','I love you too! 🧞💙 A genie serves his master for life.')};
+  if(has(t,K.who))return{t:R('Je suis Farhoum, le génie de la lampe d\'Alami ! Je connais les prières, la météo, les restaurants, la radio, le Coran… Choubik lobbik !','أنا فرحوم، جنّي مصباح عالمي! أعرف أوقات الصلاة والطقس والمطاعم والراديو والقرآن… شبّيك لبّيك!','I\'m Farhoum, the genie of Alami\'s lamp! I know prayer times, the weather, restaurants, radio, the Quran… Choubik lobbik!')};
+  if(has(t,K.how))return{t:R('Très bien, al hamdoulillah ! Sorti de ma lampe, en pleine forme. Et toi, comment vas-tu ?','بخير والحمد لله! خرجتُ من المصباح وأنا في كامل نشاطي. وأنت، كيف حالك؟','Very well, al hamdoulillah! Out of my lamp and full of energy. And you?')};
+  if(has(t,K.thanks))return{t:R('Avec plaisir ! Choubik lobbik, je suis là quand tu veux. 🧞','لا شكر على واجب! شبّيك لبّيك، أنا هنا متى شئت. 🧞','You\'re welcome! Choubik lobbik, I\'m here whenever you want. 🧞')};
+  if(has(t,K.bye))return{t:R('Au revoir ! Frotte la lampe quand tu veux, je reviens. 👋','مع السلامة! افرك المصباح متى شئت وسأعود. 👋','Goodbye! Rub the lamp whenever you like, I\'ll be back. 👋'),after:function(){setTimeout(close,1500)}};
+  if(has(t,K.help))return{t:R('Je peux :\n🕌 te donner l\'heure des prières\n🌦️ la météo d\'aujourd\'hui et de la semaine\n🍽️ trouver un plat ou un restaurant (dis « pizza », « sandwich »…)\n📖 ouvrir le Coran, 📻 la radio, 📺 la télé, 🎵 la musique\n💊 pharmacie, ⛽ station, 💈 coiffeur, 🚆 train\n💬 ouvrir la messagerie, écrire à un ami (« écris à Sami »)\n✍️ publier pour toi (« publie : … »), inviter un ami, changer la langue, installer l\'appli\n❓ t\'expliquer tout Alami (« comment ajouter un ami ? »)\n😄 te raconter une blague','أستطيع:\n🕌 إخبارك بأوقات الصلاة\n🌦️ طقس اليوم والأسبوع كله\n🍽️ إيجاد طبق أو مطعم (قل «بيتزا»، «ساندويتش»…)\n📖 فتح القرآن، 📻 الراديو، 📺 التلفاز، 🎵 الموسيقى\n💊 صيدلية، ⛽ محطة وقود، 💈 حلاق، 🚆 القطار\n💬 فتح الرسائل ومراسلة صديق («اكتب إلى سامي»)\n✍️ النشر نيابةً عنك («انشر: …»)، دعوة صديق، تغيير اللغة، تثبيت التطبيق\n❓ شرح عالمي كله («كيف أضيف صديقًا؟»)\n😄 إخبارك بنكتة','I can:\n🕌 give you prayer times\n🌦️ today\'s and the week\'s weather\n🍽️ find a dish or restaurant (say "pizza", "sandwich"…)\n📖 open the Quran, 📻 radio, 📺 TV, 🎵 music\n💊 pharmacy, ⛽ fuel station, 💈 hairdresser, 🚆 train\n💬 open messages, write to a friend ("write to Sami")\n✍️ post for you ("post: …"), invite a friend, change language, install the app\n❓ explain all of Alami ("how do I add a friend?")\n😄 tell you a joke')};
   if(has(t,K.prayer)){var P=prayers(),AN=['الفجر','الظهر','العصر','المغرب','العشاء'],EN=['Fajr','Dhuhr','Asr','Maghrib','Isha'],mis=L3()!==lg();
-    if(mis)P.forEach(function(p,i){p.n=(l==='ar'?AN:EN)[i]||p.n;p.w=''});show('salat');if(!P.length)return{t:R('Les horaires de prière ne sont pas encore prêts, regarde en haut de la page.','أوقات الصلاة مازالت ما وجدتش، شوف في فوق الصفحة.','Prayer times aren\'t ready yet, look at the top of the page.')};
+    if(mis)P.forEach(function(p,i){p.n=(l==='ar'?AN:EN)[i]||p.n;p.w=''});show('salat');if(!P.length)return{t:R('Les horaires de prière ne sont pas encore prêts, regarde en haut de la page.','أوقات الصلاة ليست جاهزة بعد، انظر أعلى الصفحة.','Prayer times aren\'t ready yet, look at the top of the page.')};
     for(var i=0;i<PR.length;i++)if(has(t,PR[i])&&P[i])return{t:R(P[i].n+' : '+P[i].t+(P[i].w?' ('+P[i].w+')':'')+' 🕌',P[i].n+': '+P[i].t+(P[i].w?' ('+P[i].w+')':'')+' 🕌',P[i].n+': '+P[i].t+(P[i].w?' ('+P[i].w+')':'')+' 🕌')};
     var nx=P.filter(function(p){return p.next})[0]||P[0],all=P.map(function(p){return p.n+' '+p.t}).join(' · ');
-    return{t:R('Prochaine prière : '+nx.n+' à '+nx.t+(nx.w?', '+nx.w:'')+'.\n'+all,'الصلاة الجاية: '+nx.n+' على '+nx.t+(nx.w?'، '+nx.w:'')+'.\n'+all,'Next prayer: '+nx.n+' at '+nx.t+(nx.w?', '+nx.w:'')+'.\n'+all)}}
+    return{t:R('Prochaine prière : '+nx.n+' à '+nx.t+(nx.w?', '+nx.w:'')+'.\n'+all,'الصلاة القادمة: '+nx.n+' في الساعة '+nx.t+(nx.w?'، '+nx.w:'')+'.\n'+all,'Next prayer: '+nx.n+' at '+nx.t+(nx.w?', '+nx.w:'')+'.\n'+all)}}
   if(has(t,K.weather)){var D=weatherDays(),h=(document.querySelector('#wx7 .wx7h')||{}).textContent||'',tip=(document.querySelector('#wx7 .wx7s')||{}).textContent||'';show('wx7');
-    if(!D.length)return{t:R('La météo arrive… regarde la case météo dans un instant.','الطقس جاي… شوف خانة الطقس بعد شوية.','The weather is loading… check the weather box in a moment.')};
+    if(!D.length)return{t:R('La météo arrive… regarde la case météo dans un instant.','الطقس قادم… انظر خانة الطقس بعد قليل.','The weather is loading… check the weather box in a moment.')};
     var tom=has(t,['demain','ghodwa','ghodwa','tomorrow','غدوه','غدا','بكره']),d=D[tom&&D[1]?1:0];
     if(has(t,['semaine','week','7 jours','الجمعه','الاسبوع','السمانه']))return{t:h+'\n'+D.map(function(x){return x.n+' '+x.mx+'/'+x.mn+(x.p?' 💧'+x.p:'')}).join(' · ')};
-    var mis2=L3()!==lg();if(mis2){h='';d.n=tom?R('Demain','غدوة','Tomorrow'):R('Aujourd\'hui','اليوم','Today')}
+    var mis2=L3()!==lg();if(mis2){h='';d.n=tom?R('Demain','غدًا','Tomorrow'):R('Aujourd\'hui','اليوم','Today')}
     if(l==='ar')return{t:(h?h+'\n':'')+d.n+': من '+d.mn+' إلى '+d.mx+(d.p?'، احتمال المطر '+d.p:'')+(tom||mis2?'':'\n'+tip)};
     return{t:(h?h+' — ':'')+d.n+' : '+d.mx+' / '+d.mn+(d.p?' · '+R('pluie','مطر','rain')+' '+d.p:'')+(tom||mis2?'':'\n'+tip)}}
   var dish=findDish(t);
-  if(dish||has(t,K.food)){if(dish){searchFood(dish);return{t:R('Choubik lobbik ! Je cherche « '+dish+' » autour de toi, du moins cher au plus cher… 🍽️','شبيك لبيك! نلوّج على «'+dish+'» قريب منك، من الأرخص للأغلى… 🍽️','Choubik lobbik! Looking for "'+dish+'" near you, cheapest first… 🍽️')}}
-    openCat('faim');return{t:R('Tu as faim ? Je t\'ouvre les restaurants autour de toi. Dis-moi ce que tu veux manger : pizza, sandwich, makloub… 🍽️','جيعان؟ حلّيتلك المطاعم القريبة منك. قلّي شنوة تحب تاكل: بيتزا، ساندويتش، مقلوب… 🍽️','Hungry? I\'m opening the restaurants near you. Tell me what you want: pizza, sandwich, makloub… 🍽️'),chips:R(['🍕 Pizza','🥪 Sandwich','🌯 Makloub','🍔 Burger'],['🍕 بيتزا','🥪 ساندويتش','🌯 مقلوب','🍔 برقر'],['🍕 Pizza','🥪 Sandwich','🌯 Makloub','🍔 Burger'])}}
-  if(has(t,K.coran)){openCat('coran');return{t:R('Je t\'ouvre le Coran. 📖','حلّيتلك القرآن الكريم. 📖','Opening the Quran for you. 📖')}}
-  if(has(t,K.radio)){openCat('radio');return{t:R('La radio arrive ! 📻','الراديو جاي! 📻','Here comes the radio! 📻')}}
-  if(has(t,K.music)){openCat('music');return{t:R('Place à la musique et aux légendes de l\'art ! 🎵','يا سلام على الموسيقى! 🎵','Music time! 🎵')}}
-  if(has(t,K.tv)){openCat('tv');return{t:R('Je t\'allume la télé. 📺','شعّلتلك التلفزة. 📺','Turning on the TV. 📺')}}
-  if(has(t,K.tale)){openCat('contes');return{t:R('Installe-toi, le conteur va commencer… 🎙️','ارتاح، الحكواتي باش يبدا… 🎙️','Sit back, the storyteller is starting… 🎙️')}}
+  if(dish||has(t,K.food)){if(dish){searchFood(dish);return{t:R('Choubik lobbik ! Je cherche « '+dish+' » autour de toi, du moins cher au plus cher… 🍽️','شبّيك لبّيك! أبحث عن «'+dish+'» قربك، من الأرخص إلى الأغلى… 🍽️','Choubik lobbik! Looking for "'+dish+'" near you, cheapest first… 🍽️')}}
+    openCat('faim');return{t:R('Tu as faim ? Je t\'ouvre les restaurants autour de toi. Dis-moi ce que tu veux manger : pizza, sandwich, makloub… 🍽️','جائع؟ فتحتُ لك المطاعم القريبة منك. قل لي ماذا تريد أن تأكل: بيتزا، ساندويتش، مقلوب… 🍽️','Hungry? I\'m opening the restaurants near you. Tell me what you want: pizza, sandwich, makloub… 🍽️'),chips:R(['🍕 Pizza','🥪 Sandwich','🌯 Makloub','🍔 Burger'],['🍕 بيتزا','🥪 ساندويتش','🌯 مقلوب','🍔 برغر'],['🍕 Pizza','🥪 Sandwich','🌯 Makloub','🍔 Burger'])}}
+  if(has(t,K.coran)){openCat('coran');return{t:R('Je t\'ouvre le Coran. 📖','فتحتُ لك القرآن الكريم. 📖','Opening the Quran for you. 📖')}}
+  if(has(t,K.radio)){openCat('radio');return{t:R('La radio arrive ! 📻','ها هو الراديو! 📻','Here comes the radio! 📻')}}
+  if(has(t,K.music)){openCat('music');return{t:R('Place à la musique et aux légendes de l\'art ! 🎵','وقت الموسيقى! 🎵','Music time! 🎵')}}
+  if(has(t,K.tv)){openCat('tv');return{t:R('Je t\'allume la télé. 📺','شغّلتُ لك التلفاز. 📺','Turning on the TV. 📺')}}
+  if(has(t,K.tale)){openCat('contes');return{t:R('Installe-toi, le conteur va commencer… 🎙️','استرخِ، الحكواتي سيبدأ… 🎙️','Sit back, the storyteller is starting… 🎙️')}}
   if(has(t,K.sport)){openCat('sport');return{t:R('Les dernières nouvelles du sport ! ⚽','آخر أخبار الرياضة! ⚽','The latest sports news! ⚽')}}
-  if(has(t,K.news)){openCat('une');return{t:R('Voici les actualités. 📰','هاو الأخبار. 📰','Here is the news. 📰')}}
+  if(has(t,K.news)){openCat('une');return{t:R('Voici les actualités. 📰','إليك الأخبار. 📰','Here is the news. 📰')}}
   var ap=['pharma','fuel','hair','train'].filter(function(k){return has(t,K[k])})[0];
-  if(ap){var A=apps(ap);return{t:R('Ouvre '+A[0]+' : il trouve le plus proche de toi.','حلّ '+A[0]+': يلقالك الأقرب ليك.','Open '+A[0]+': it finds the nearest one to you.'),link:{url:A[1],label:'↗ '+A[0]}}}
-  if(has(t,K.serv)){openCat('serv');return{t:R('Voici les services près de toi. 📍','هاي الخدمات القريبة منك. 📍','Here are the services near you. 📍')}}
-  if(has(t,K.msg))return{t:R('La messagerie pour écrire et appeler tes amis. 💬','الرسائل باش تكتب وتعيّط لأصحابك. 💬','Messages, to write to and call your friends. 💬'),link:{url:'messagerie.html',label:'💬 '+R('Messagerie','الرسائل','Messages'),self:true}};
+  if(ap){var A=apps(ap);return{t:R('Ouvre '+A[0]+' : il trouve le plus proche de toi.','افتح '+A[0]+': يجد لك الأقرب إليك.','Open '+A[0]+': it finds the nearest one to you.'),link:{url:A[1],label:'↗ '+A[0]}}}
+  if(has(t,K.serv)){openCat('serv');return{t:R('Voici les services près de toi. 📍','هذه الخدمات القريبة منك. 📍','Here are the services near you. 📍')}}
+  if(has(t,K.msg))return{t:R('La messagerie pour écrire et appeler tes amis. 💬','الرسائل للكتابة إلى أصدقائك والاتصال بهم. 💬','Messages, to write to and call your friends. 💬'),link:{url:'messagerie.html',label:'💬 '+R('Messagerie','الرسائل','Messages'),self:true}};
   if(has(t,K.joke)){var J=JOKES[l];ji=(ji+1)%J.length;return{t:J[ji]}}
   if(has(t,K.adage)){var ad=($('adageTx')||{}).textContent;if(ad)return{t:'🌿 '+ad}}
-  if(has(t,K.time)){var now=new Date();return{t:R('Il est ','الساعة توّا ','It\'s ')+now.toLocaleTimeString(l==='ar'?'ar-TN':l==='en'?'en-GB':'fr-FR',{hour:'2-digit',minute:'2-digit'})+' ⏰'}}
+  if(has(t,K.time)){var now=new Date();return{t:R('Il est ','الساعة الآن ','It\'s ')+now.toLocaleTimeString(l==='ar'?'ar-TN':l==='en'?'en-GB':'fr-FR',{hour:'2-digit',minute:'2-digit'})+' ⏰'}}
   if(has(t,K.date)){var n2=new Date(),loc=l==='ar'?'ar-TN':l==='en'?'en-GB':'fr-FR',hj='';try{hj=new Intl.DateTimeFormat(loc+'-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(n2)}catch(e){}
     return{t:n2.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(hj?' · '+hj:'')+' 📅'}}
   if(has(t,K.search)){var q=raw.replace(/^\s*(cherche|recherche|trouve[- ]moi|search|find|ابحث عن|ابحث|لوّج على|لوج على|فركس على)\s*/i,'').trim();
-    if(q&&q!==raw.trim()){var s=$('q');if(s){openCat('une');s.value=q;s.dispatchEvent(new Event('input',{bubbles:true}))}return{t:R('Je cherche « '+q+' » dans le fil. 🔎','نلوّج على «'+q+'» في الأخبار. 🔎','Searching "'+q+'" in the feed. 🔎')}}}
+    if(q&&q!==raw.trim()){var s=$('q');if(s){openCat('une');s.value=q;s.dispatchEvent(new Event('input',{bubbles:true}))}return{t:R('Je cherche « '+q+' » dans le fil. 🔎','أبحث عن «'+q+'» في الأخبار. 🔎','Searching "'+q+'" in the feed. 🔎')}}}
   var g2=guide(t,l,R,false);if(g2)return g2;
-  if(has(t,K.greet))return{t:R('Ahla w sahla ! Choubik lobbik, demande ce que tu veux. 🧞','أهلا وسهلا! شبيك لبيك، اطلب اللي تحب. 🧞','Ahla w sahla! Choubik lobbik, ask for anything. 🧞')};
+  if(has(t,K.greet))return{t:R('Bienvenue ! Choubik lobbik, demande ce que tu veux. 🧞','أهلًا وسهلًا! شبّيك لبّيك، اطلب ما تشاء. 🧞','Welcome! Choubik lobbik, ask for anything. 🧞')};
   return null}
 
 /* ---------- IA (facultative) ---------- */
@@ -3196,28 +3197,53 @@ const FAIM=(()=>{
     const p=pos&&dist(pos.lat,pos.lon,c.lat,c.lon)<=60000?pos:{lat:c.lat,lon:c.lon};
     return{city:c,lat:p.lat,lon:p.lon};
   }
-  // 1) la base de Farhoum (une seule lecture) ; 2) sinon la liste Glovo de la ville (menus lus à la demande)
+  /* Menus : 1) la mémoire du téléphone, 2) la base d'Alami (ala_store, kind « menus », une ligne par ville),
+     3) sinon Glovo (liste des restaurants, puis chaque menu). Les menus lus chez Glovo sont enregistrés dans la base d'Alami :
+     la recherche suivante, pour tout le monde, se fait en une seule lecture. On les relit chez Glovo au bout de 24 h. */
+  const AL='https://dpmgtuhgwmnuhefwatbf.supabase.co/rest/v1/ala_store',ALK='sb_publishable_cmj3m3go11BMP07E6SLUSw_Aw-c4R2U',FRESH=24*36e5;
+  const pack=rs=>({t:Date.now(),v:1,rows:rs.map(r=>({n:r.nom,l:r.lien,s:r.slug,i:r.image||null,a:r.lat,o:r.lon,p:r.plats?r.plats.map(x=>[x.nom,x.prix,x.categorie||'']):null}))});
+  const unpack=d=>(d&&Array.isArray(d.rows)?d.rows:[]).map(r=>({nom:r.n,lien:r.l||'',slug:r.s||slugOf(r.l),image:r.i||null,lat:r.a??null,lon:r.o??null,plats:Array.isArray(r.p)?r.p.map(x=>({nom:x[0],prix:x[1],categorie:x[2]})):null}));
+  const age={},saved={};
+  function keep(city){const rs=zones[city.slug];if(!rs)return;const d=pack(rs);age[city.slug]=d.t;
+    try{localStorage.setItem('alami-menus-'+city.slug,JSON.stringify(d))}catch(e){}
+    if(rs.some(r=>!r.plats))return;   // dans la base d'Alami : seulement quand tous les menus sont lus
+    if(saved[city.slug]>Date.now()-6e5)return;saved[city.slug]=Date.now();
+    fetch(AL+'?on_conflict=kind,key',{method:'POST',cache:'no-store',headers:{apikey:ALK,Authorization:'Bearer '+ALK,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify([{kind:'menus',key:city.slug,data:d,updated_at:new Date().toISOString()}])}).catch(()=>{})}
+  async function glovoList(city){let list=[];
+    if(city.c==='TIS'){const j=await getJ(GLV+'/restos');list=j.restos||[]}
+    else{const cap=city.slug.charAt(0).toUpperCase()+city.slug.slice(1);
+      const j=await getJ(GLV+'/restos?city='+city.c+'&lat='+city.lat+'&lng='+city.lon+'&addr='+encodeURIComponent(cap)+'&ville='+city.slug+'&cat=restaurants_1');list=j.restos||[]}
+    return list.map(x=>({nom:x.nom,lien:x.lien||'',slug:slugOf(x.lien),image:x.image||null,lat:null,lon:null,plats:null}))}
   async function zone(city){
     if(zones[city.slug])return zones[city.slug];
-    let rows=null;
-    try{const j=await getJ(SB+'resto_menus?city=eq.'+encodeURIComponent(city.slug)+'&select=slug,nom,lien,image,lat,lon,plats&limit=3000',{headers:{apikey:SBK}});
-      if(Array.isArray(j)&&j.length)rows=j.map(r=>({nom:r.nom,lien:r.lien||'',slug:r.slug||slugOf(r.lien),image:r.image||null,lat:r.lat,lon:r.lon,plats:Array.isArray(r.plats)?r.plats:null}))}catch(e){}
-    if(!rows){
-      let list=[];
-      if(city.c==='TIS'){const j=await getJ(GLV+'/restos');list=j.restos||[]}
-      else{const cap=city.slug.charAt(0).toUpperCase()+city.slug.slice(1);
-        const j=await getJ(GLV+'/restos?city='+city.c+'&lat='+city.lat+'&lng='+city.lon+'&addr='+encodeURIComponent(cap)+'&ville='+city.slug+'&cat=restaurants_1');list=j.restos||[]}
-      rows=list.map(x=>({nom:x.nom,lien:x.lien||'',slug:slugOf(x.lien),image:x.image||null,lat:null,lon:null,plats:null}));
-    }
-    if(!rows.length)throw new Error('vide');
-    return zones[city.slug]=rows;
+    let rows=null,t=0;
+    try{const d=JSON.parse(localStorage.getItem('alami-menus-'+city.slug)||'null');if(d&&d.rows){rows=unpack(d);t=d.t||0}}catch(e){}
+    if(!rows||Date.now()-t>FRESH){
+      try{const j=await getJ(AL+'?kind=eq.menus&key=eq.'+encodeURIComponent(city.slug)+'&select=data&limit=1',{headers:{apikey:ALK},cache:'no-store'});
+        const d=j&&j[0]&&j[0].data;if(d&&d.rows&&(d.t||0)>t){rows=unpack(d);t=d.t||0}}catch(e){}}
+    if(rows&&rows.length&&Date.now()-t<=FRESH){age[city.slug]=t;return zones[city.slug]=rows}
+    /* trop vieux ou absent : nouvelle liste Glovo ; les menus déjà connus servent en attendant */
+    let fresh=null;try{fresh=await glovoList(city)}catch(e){if(!rows||!rows.length)throw e}
+    if(fresh&&fresh.length){const old={};(rows||[]).forEach(r=>{if(r.slug)old[r.slug]=r});rows=fresh.map(r=>old[r.slug]&&old[r.slug].plats?{...r,plats:old[r.slug].plats,lat:old[r.slug].lat,lon:old[r.slug].lon}:r);age[city.slug]=0}
+    if(!rows||!rows.length)throw new Error('vide');
+    zones[city.slug]=rows;try{localStorage.setItem('alami-menus-'+city.slug,JSON.stringify(pack(rows)))}catch(e){}
+    return rows;
   }
-  async function plats(r,city){
-    if(r.plats)return r.plats;
-    if(!r.slug)return r.plats=[];
-    try{const j=await getJ(GLV+'/menu?slug='+encodeURIComponent(r.slug)+'&ville='+encodeURIComponent(city.slug));r.plats=(j&&j.plats)||[]}catch(e){r.plats=[]}
-    return r.plats;
+  const busy={};
+  function plats(r,city){
+    if(r.plats)return Promise.resolve(r.plats);
+    if(!r.slug){r.plats=[];return Promise.resolve(r.plats)}
+    if(busy[r.slug])return busy[r.slug];
+    return busy[r.slug]=getJ(GLV+'/menu?slug='+encodeURIComponent(r.slug)+'&ville='+encodeURIComponent(city.slug),{signal:AbortSignal.timeout?.(12000)})
+      .then(j=>((j&&j.plats)||[]).map(x=>({nom:x.nom,prix:x.prix,categorie:x.categorie||''})),()=>[])
+      .then(pl=>{r.plats=pl;delete busy[r.slug];clearTimeout(keep.tm);keep.tm=setTimeout(()=>keep(city),1500);return pl});
   }
+  /* en arrière-plan, dès qu'on ouvre la rubrique : tous les menus de la ville, 4 à la fois */
+  async function fill(city){const rs=zones[city.slug];if(!rs||fill[city.slug])return;fill[city.slug]=1;
+    const todo=rs.filter(r=>!r.plats);let i=0;
+    await Promise.all(Array.from({length:4},async()=>{while(i<todo.length)await plats(todo[i++],city)}));
+    fill[city.slug]=0;keep(city)}
   const inR=(rs,w,m)=>rs.map(r=>({r,d:r.lat!=null&&r.lon!=null?dist(w.lat,w.lon,r.lat,r.lon):null})).filter(x=>x.d==null||x.d<=m);
   const state=h=>{$q('state').innerHTML=h||''};
   const $q=id=>document.getElementById('fm-'+id);
@@ -3262,6 +3288,7 @@ const FAIM=(()=>{
       limit=20;state('');
       if(!shown.length){$q('list').innerHTML='';state(esc(tr('empty',{r:radius})));return}
       draw(tr('list',{n:shown.length,r:radius,m:shown.filter(x=>x.r.plats?.length).length}));
+      fill(w.city);   // les menus se chargent en arrière-plan : la recherche d'un plat sera immédiate
     }catch(e){if(id===seq)state(esc(tr('fail')))}
   }
   /* ----- recherche d'un plat : comme Farhoum (rayon choisi, puis 15 km), du moins cher au plus cher ----- */
@@ -3273,20 +3300,31 @@ const FAIM=(()=>{
     state(esc(tr('load')));$q('list').innerHTML='';
     try{
       const rs=await zone(w.city);if(id!==seq)return;
+      /* les résultats s'affichent au fur et à mesure que les menus arrivent */
+      const match=(x)=>{const ds=[];(x.r.plats||[]).forEach(p=>{const pr=Number(p.prix);if(!isFinite(pr)||pr<=0||(bud&&pr>bud))return;
+          const t=norm((p.nom||'')+' '+(p.categorie||''));if(ks.some(k=>t.includes(k)))ds.push({nom:p.nom,prix:pr})});
+        if(!ds.length)return null;ds.sort((a,b)=>a.prix-b.prix);return{...x,dishes:ds,city:cname(w.city)}};
+      const sortF=(a,b)=>a.dishes[0].prix-b.dishes[0].prix||(a.d??1e12)-(b.d??1e12);
+      const head=f=>tr('found',{q:label,d:f.reduce((s,x)=>s+x.dishes.length,0),n:f.length});
       const run=async m=>{
-        const z=inR(rs,w,m),todo=z.filter(x=>!x.r.plats);let i=0,done=0;
-        await Promise.all(Array.from({length:8},async()=>{while(i<todo.length){const x=todo[i++];await plats(x.r,w.city);done++;if(id===seq)state(esc(tr('menus',{i:done,n:todo.length})))}}));
-        const out=[];
-        z.forEach(x=>{const ds=[];(x.r.plats||[]).forEach(p=>{const pr=Number(p.prix);if(!isFinite(pr)||pr<=0||(bud&&pr>bud))return;
-            const t=norm((p.nom||'')+' '+(p.categorie||''));if(ks.some(k=>t.includes(k)))ds.push({nom:p.nom,prix:pr})});
-          if(ds.length){ds.sort((a,b)=>a.prix-b.prix);out.push({...x,dishes:ds,city:cname(w.city)})}});
-        return out.sort((a,b)=>a.dishes[0].prix-b.dishes[0].prix||(a.d??1e12)-(b.d??1e12));
+        const z=inR(rs,w,m),out=[];let tm=0;
+        const show=(i,n)=>{if(id!==seq)return;out.sort(sortF);if(out.length){shown=out.slice();if(!tm){tm=1;setTimeout(()=>{tm=0;if(id===seq&&out.length){shown=out.slice().sort(sortF);draw(head(shown))}},250)}}
+          state(n?esc(tr('menus',{i,n})):'')};
+        z.forEach(x=>{if(x.r.plats){const y=match(x);if(y)out.push(y)}});
+        /* d'abord les restaurants proches, puis ceux dont le nom fait penser au plat */
+        const nm=x=>ks.some(k=>norm(x.r.nom).includes(k))?0:1;
+        const todo=z.filter(x=>!x.r.plats).sort((a,b)=>nm(a)-nm(b)||(a.d??1e12)-(b.d??1e12));
+        let i=0,done=0;if(out.length)show(0,todo.length);
+        await Promise.all(Array.from({length:8},async()=>{while(i<todo.length){const x=todo[i++];await plats(x.r,w.city);done++;
+          if(id!==seq)return;const y=match(x);if(y)out.push(y);show(done,todo.length)}}));
+        return out.sort(sortF);
       };
+      limit=20;
       let r=radius,found=await run(r*1000),note='';if(id!==seq)return;
-      if(!found.length&&r<15){found=await run(15000);if(id!==seq)return;if(found.length){note=tr('wide',{a:r,r:15})+' ';r=15}}
-      state('');shown=found;limit=20;
+      if(!found.length&&r<15&&rs.some(x=>x.r?x.r.lat!=null:x.lat!=null)){found=await run(15000);if(id!==seq)return;if(found.length){note=tr('wide',{a:r,r:15})+' ';r=15}}
+      state('');shown=found;
       if(!found.length){$q('list').innerHTML='';state(esc(tr('none',{q:label,r})));return}
-      draw(note+tr('found',{q:label,d:found.reduce((s,x)=>s+x.dishes.length,0),n:found.length}));
+      draw(note+head(found));
     }catch(e){if(id===seq)state(esc(tr('fail')))}
   }
   function chips(){$q('chips').querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',norm(b.dataset.k)===norm(lastQ)))}
